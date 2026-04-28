@@ -5,11 +5,18 @@ import { fetchPosts } from '../lib/api'
 import AnalyticsPanel from '../components/AnalyticsPanel'
 import PostCard from '../components/PostCard'
 
+type Post = {
+  userId: number
+  id: number
+  title: string
+  body: string
+}
+
 export default function Home() {
-  const [posts, setPosts] = useState([])
+  const [posts, setPosts] = useState<Post[]>([])
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     async function loadData() {
